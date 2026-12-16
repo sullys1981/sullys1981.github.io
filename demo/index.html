@@ -1,187 +1,634 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>IT Support Assistant Demo | Jason W. Sullivan</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jason W. Sullivan — AI Automation Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
- :root{--ink:#1a2230;--soft:#6b7280;--line:#e7e2d6;--accent:#16a34a;--paper:#f4efe6;--dark:#11151c}
- *{box-sizing:border-box;margin:0;padding:0}
- html,body{height:100%}
- body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0e1117;color:var(--ink);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
- .top{background:var(--dark);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:10px;flex:none}
- .brandmark{width:30px;height:30px;border-radius:8px;background:#222b36;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
- .brandtxt{line-height:1.15}
- .brandtxt b{font-size:14px;font-weight:800}.brandtxt span{display:block;font-size:11px;color:#9aa6b2}
- .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;color:#cfe9d6}
- .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
- @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6)}70%{box-shadow:0 0 0 7px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
- #avband{position:relative;height:34vh;height:34dvh;min-height:150px;max-height:280px;background:#0e1726;flex:none}
- #avband canvas{width:100%;height:100%;display:block}
- #avstart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(8,14,24,.55);cursor:pointer}
- .startbtn{background:var(--accent);color:#fff;padding:13px 26px;border-radius:11px;font-weight:700;font-size:16px;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
- .stage{flex:1;min-height:0;background:var(--paper);overflow-y:auto}
- .slide{padding:22px 26px}
- .slide h2{color:var(--ink);font-size:24px;letter-spacing:-.4px;margin-bottom:14px}
- .slide ul{list-style:none}
- .slide li{font-size:17.5px;line-height:1.5;padding:8px 0 8px 28px;position:relative;color:var(--ink);opacity:0;animation:fin .45s forwards}
- .slide li:before{content:'';position:absolute;left:3px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
- @keyframes fin{to{opacity:1}}
- #ans{margin:0 26px 16px;padding:13px 16px;border-left:4px solid var(--accent);background:#fff;border-radius:10px;box-shadow:0 8px 24px -16px rgba(0,0,0,.6);display:none}
- #ans .q{font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px}
- #ans .a{font-size:16px;line-height:1.5}
- #ans .src{display:none;margin-top:9px;font-size:11px;font-weight:700;letter-spacing:.04em;color:#3b7a4e;background:#eaf5ee;padding:3px 8px;border-radius:6px}
- .ctl{flex:none;display:flex;align-items:center;gap:9px;padding:10px 16px;background:#fff;border-top:1px solid var(--line)}
- .ctl button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
- .ctl button:disabled{opacity:.4;cursor:default}
- .ctl .cta{background:var(--ink);color:#fff;border-color:var(--ink)}
- .ctl .nx{background:var(--accent);color:#fff;border-color:var(--accent);margin-left:auto}
- .ctl .count{color:var(--soft);font-size:13px}
- .askbar{flex:none;display:flex;gap:8px;padding:11px 16px;background:#efeadf;border-top:1px solid var(--line)}
- .askbar input{flex:1;border:1px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;font-size:15px;background:#fff}
- .askbar input:focus{outline:none;border-color:var(--accent)}
- .askbar button{border:none;background:var(--accent);color:#fff;border-radius:11px;width:54px;font-size:18px;cursor:pointer}
-</style>
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
-</script>
-</head><body>
- <div class="top">
-   <div class="brandmark">JS</div>
-   <div class="brandtxt"><b>AI Assistant</b><span>by Jason W. Sullivan</span></div>
-   <div class="live"><span class="dot"></span>LIVE DEMO</div>
- </div>
- <div id="avband"><canvas id="c"></canvas><div id="avstart"><div class="startbtn">&#9654;&nbsp; Tap to meet your assistant</div></div></div>
- <div class="stage"><div class="slide"><h2 id="stitle">Meet your AI assistant</h2><ul id="spoints"></ul></div></div>
- <div id="ans"><div class="q" id="ansq"></div><div class="a" id="ansa" aria-live="polite"></div><span class="src" id="anssrc"></span><div id="ansrefs"></div><div id="remote-results" aria-live="polite"></div></div>
- <div class="ctl"><button id="prev">&larr; Back</button><button id="replay">&#8635; Replay</button><button id="cta" class="cta">Work with Jason</button><span class="count" id="count"></span><button id="next" class="nx">Next &rarr;</button></div>
- <div class="askbar"><input id="q" placeholder="Ask an IT support question…" aria-label="IT support question" maxlength="280"><button id="ask">&rarr;</button></div>
-<script type="module">
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-var canvas=document.getElementById('c');
-var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;
-var scene=new THREE.Scene();scene.background=new THREE.Color(0x0e1726);
-var camera=new THREE.PerspectiveCamera(30,1.6,0.1,100);
-function rsize(){var w=canvas.clientWidth||1,h=canvas.clientHeight||1;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-window.addEventListener('resize',rsize);
-scene.add(new THREE.HemisphereLight(0xffffff,0x55606e,1.7));
-var key=new THREE.DirectionalLight(0xffffff,0.75);key.position.set(0,1.3,3);scene.add(key);
-var fl=new THREE.DirectionalLight(0xffffff,0.45);fl.position.set(-1.6,0.6,1.6);scene.add(fl);
-var fr=new THREE.DirectionalLight(0xffffff,0.45);fr.position.set(1.6,0.6,1.6);scene.add(fr);
-var morphMeshes=[],headBone=null,mixer=null,eyeL=null,eyeR=null,eyeLQ=null,eyeRQ=null,clock=new THREE.Clock();
-function setMorph(n,v){for(var i=0;i<morphMeshes.length;i++){var m=morphMeshes[i],idx=m.morphTargetDictionary[n];if(idx!==undefined)m.morphTargetInfluences[idx]=v;}}
-new GLTFLoader().load('./avatar.glb',function(g){var root=g.scene;
- root.traverse(function(o){if(o.isMesh&&o.morphTargetDictionary)morphMeshes.push(o);if(o.isBone&&/head/i.test(o.name)&&!headBone)headBone=o;if(o.isBone&&o.name==='LeftEye'){eyeL=o;eyeLQ=o.quaternion.clone();}if(o.isBone&&o.name==='RightEye'){eyeR=o;eyeRQ=o.quaternion.clone();}});
- var box=new THREE.Box3().setFromObject(root);var sz=new THREE.Vector3();box.getSize(sz);root.position.y=-box.min.y;box.setFromObject(root);var top=box.max.y;var fy=top-Math.min(0.25,sz.y*0.16);scene.add(root);
- if(g.animations&&g.animations.length){mixer=new THREE.AnimationMixer(root);mixer.clipAction(g.animations[0]).play();root.rotation.y=0.55;}
- camera.position.set(0,fy,1.05);camera.lookAt(0,fy,0);rsize();},undefined,function(){});
-var mouth=0,mouthTarget=0,lastM=0,blinkT=-1,nextBlink=2+Math.random()*3,curU=null;
-var pickedVoice=null;
-function pickVoice(){if(!('speechSynthesis'in window))return;var vs=(speechSynthesis.getVoices()||[]).filter(function(v){return v.localService===true;});if(!vs.length)return;var pref=['Microsoft David','Google US English','Microsoft Mark','Microsoft Guy','Daniel','Alex','en-US','en_US','en-GB'];for(var p=0;p<pref.length;p++){for(var k=0;k<vs.length;k++){if((vs[k].name+' '+vs[k].lang).indexOf(pref[p])>=0){pickedVoice=vs[k];return;}}}for(var k2=0;k2<vs.length;k2++){if(vs[k2].lang&&vs[k2].lang.toLowerCase().indexOf('en')===0){pickedVoice=vs[k2];return;}}}
-if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
-var audioCtx=null,analyser=null,aData=null,audioPlaying=false,curSrc=null,speechSeq=0;
-function ensureCtx(){if(!audioCtx){var AC=window.AudioContext||window.webkitAudioContext;audioCtx=new AC();analyser=audioCtx.createAnalyser();analyser.fftSize=256;aData=new Uint8Array(analyser.fftSize);analyser.connect(audioCtx.destination);}}
-function speakBrowser(text){var t=String(text||'');var i=t.indexOf('[source:');if(i>=0)t=t.slice(0,i);t=t.trim();if(!t)return;if(!('speechSynthesis'in window)||!pickedVoice||!pickedVoice.localService)return;try{speechSynthesis.cancel();}catch(e){}var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=1.0;u.pitch=1.0;if(pickedVoice)u.voice=pickedVoice;curU=u;try{speechSynthesis.speak(u);}catch(e){}}
-function playClip(clipKey,fallbackText){ensureCtx();if(audioCtx.state==='suspended'){try{audioCtx.resume();}catch(e){}}if(curSrc){try{curSrc.stop();}catch(e){}curSrc=null;}audioPlaying=false;try{if('speechSynthesis'in window)speechSynthesis.cancel();}catch(e){}var myseq=++speechSeq;
- if(!clipKey)return;
- fetch('audio/'+clipKey+'.wav').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){return audioCtx.decodeAudioData(b);}).then(function(ab){if(myseq!==speechSeq)return;var s=audioCtx.createBufferSource();s.buffer=ab;s.connect(analyser);s.onended=function(){if(curSrc===s){audioPlaying=false;curSrc=null;}};curSrc=s;audioPlaying=true;s.start();}).catch(function(){if(myseq===speechSeq)audioPlaying=false;});}
-function animate(){requestAnimationFrame(animate);var dt=clock.getDelta();if(mixer)mixer.update(dt);
- if(eyeL&&eyeLQ)eyeL.quaternion.copy(eyeLQ);if(eyeR&&eyeRQ)eyeR.quaternion.copy(eyeRQ);
- var browserSpk=('speechSynthesis'in window)&&speechSynthesis.speaking;var spk=audioPlaying||browserSpk;
- if(morphMeshes.length){
-  if(audioPlaying&&analyser){analyser.getByteTimeDomainData(aData);var s2=0;for(var ai=0;ai<aData.length;ai++){var dv=(aData[ai]-128)/128;s2+=dv*dv;}mouthTarget=Math.min(1,Math.sqrt(s2/aData.length)*4.2);}
-  else if(browserSpk){if(performance.now()-lastM>85){mouthTarget=0.18+Math.random()*0.5;lastM=performance.now();}}else{mouthTarget=0;}
-  mouth+=(mouthTarget-mouth)*Math.min(1,dt*24);
-  setMorph('jawOpen',mouth*0.62);setMorph('mouthOpen',mouth*0.35);setMorph('viseme_aa',spk?mouth*0.45:0);
-  nextBlink-=dt;if(blinkT<0&&nextBlink<=0){blinkT=0;nextBlink=2.6+Math.random()*3.4;}
-  var bl=0;if(blinkT>=0){blinkT+=dt;bl=blinkT<0.07?blinkT/0.07:(blinkT<0.16?1-(blinkT-0.07)/0.09:0);if(blinkT>0.16)blinkT=-1;}
-  setMorph('eyeBlinkLeft',bl);setMorph('eyeBlinkRight',bl);setMorph('eyeSquintLeft',0);setMorph('eyeSquintRight',0);setMorph('eyesClosed',0);setMorph('eyeLookInLeft',0);setMorph('eyeLookOutLeft',0);setMorph('eyeLookInRight',0);setMorph('eyeLookOutRight',0);setMorph('eyeLookUpLeft',0);setMorph('eyeLookDownLeft',0);setMorph('eyeLookUpRight',0);setMorph('eyeLookDownRight',0);
- }
- renderer.render(scene,camera);}
-animate();
-window.coxPlay=playClip;window.coxEnableAudio=function(){ensureCtx();if(audioCtx&&audioCtx.state==='suspended'){try{audioCtx.resume();}catch(e){}}};
-</script>
-<script>
- var SLIDES=[{t:"Meet your AI assistant",k:"s0",p:["A friendly, always-on assistant for your business","Built by Jason W. Sullivan","Answers from your content - and cites every source"],say:"Hi. I'm a talking A I assistant, built by Jason Sullivan. Give me two minutes and I'll show you what I could do for your business. Everything you're seeing runs right here in your browser."},
-{t:"How I work",k:"s2",p:["I answer only from content you approve","I cite a source on every answer","When I'm not sure, I hand off to a person","No guessing, no made-up answers"],say:"Here's how I work. I answer only from the content you approve, and I cite my source every time. When I don't have a grounded answer, I hand you to a real person instead of making something up."},
-{"t":"L1 · First checks","p":["Account access and sign-in","Wi-Fi, printing, and browser issues","Know when to escalate"],"say":"Level one starts with safe checks for the issues people run into every day.","k":null},
-{"t":"L2 · Deeper troubleshooting","p":["DHCP, DNS, drivers, and device management","Confirm scope and collect evidence","Verify before closing the issue"],"say":"Level two focuses on isolating what went wrong and gathering the evidence a technician needs.","k":null},
-{"t":"L3 · Service incident triage","p":["Multi-site and shared-service issues","Restore planning and escalation","No real changes from the demo"],"say":"Level three demonstrates how to scope a service incident and route it to the right owner.","k":null},
-{"t":"Ask and check the source","p":["Answers cite the bundled runbook and vendor docs","If evidence is missing, the demo says so","Never enter passwords, codes, or private information"],"say":"Ask an IT question and check the source beside the answer. Please don’t enter any private information.","k":null}];
- const RUNBOOKS=[{"tier":"L1","title":"Windows sign-in, password and account lockout","example":"I cannot log into my Windows account","checks":"Record the exact error; distinguish local, domain and cloud sign-in; check keyboard layout, network and account scope.","verify":"The intended user signs in and reaches their assigned application.","escalate":"Recurring lockouts, suspicious activity or an unavailable recovery method go to identity support.","links":[{"title":"Microsoft: Troubleshoot Entra sign-in errors","url":"https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors"}]},{"tier":"L1","title":"MFA prompt missing, new phone or authenticator trouble","example":"My authenticator MFA prompts are not arriving","checks":"Check the selected sign-in method, device connectivity, time and the displayed failure code.","verify":"The user completes a legitimate sign-in with their own enrolled method.","escalate":"Unexpected prompts or suspected account compromise go to security.","links":[{"title":"Microsoft: Troubleshoot Entra sign-in errors","url":"https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors"}]},{"tier":"L1","title":"No internet, wired connection or Wi-Fi unavailable","example":"My laptop has no internet on office Wi-Fi","checks":"Check link state, cable or Wi-Fi association, assigned address, gateway and whether nearby devices work.","verify":"An approved internal service and a permitted external site both work.","escalate":"Several affected devices, missing leases or access-control errors go to networking.","links":[{"title":"Microsoft: DNS client troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues"},{"title":"Microsoft: DHCP server troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dhcp-server"}]},{"tier":"L1","title":"VPN will not connect or connects without application access","example":"VPN connects but I cannot access work applications","checks":"Confirm ordinary internet works, the approved VPN client, error text, authentication outcome and whether one or many users are affected.","verify":"The user reaches the required internal application through the approved VPN.","escalate":"Policy, certificate and routing failures go to the VPN owner.","links":[{"title":"Microsoft: DNS client troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues"},{"title":"Microsoft: Troubleshoot Entra sign-in errors","url":"https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors"}]},{"tier":"L1","title":"Printer offline, stuck jobs or wrong printer","example":"My printer is offline and jobs are stuck","checks":"Check device power, paper, displayed errors, selected queue, connectivity and whether other users can print.","verify":"A non-sensitive test page and the user's intended document print correctly.","escalate":"Shared queue outages go to print support; failed clinical label printing needs urgent escalation.","links":[{"title":"Microsoft: Offline printer troubleshooting","url":"https://support.microsoft.com/en-us/windows/hardware/printer/troubleshooting-offline-printer-problems-in-windows"}]},{"tier":"L1","title":"Blank monitor, dock or external display not detected","example":"My screen is black after connecting the docking station","checks":"Distinguish no power, no video and a Windows startup failure; check monitor input, both cable ends and the dock connection.","verify":"The expected desktop displays on the required screens.","escalate":"Failure before startup or persistent hardware symptoms go to endpoint support.","links":[{"title":"Microsoft: Windows startup troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"}]},{"tier":"L1","title":"Slow computer, high CPU or frozen application","example":"My computer is running slow and keeps freezing","checks":"Determine whether one application or the whole device is slow; capture resource usage, free space and the start time.","verify":"Repeat the original task and compare responsiveness and resource usage.","escalate":"Recurring crashes, hardware errors or multiple affected users go to L2.","links":[{"title":"Microsoft: System File Checker","url":"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc"}]},{"tier":"L1","title":"Outlook cannot send or receive email","example":"Outlook is not receiving my emails","checks":"Record the time and non-delivery code; distinguish one correspondent, one mailbox and a broader outage; compare webmail with the desktop client.","verify":"A permitted test message arrives in both required directions.","escalate":"Delivery failures with codes and timestamps go to messaging support for a trace.","links":[{"title":"Microsoft: Exchange Online message trace","url":"https://learn.microsoft.com/en-us/exchange/monitoring/trace-an-email-message/trace-an-email-message"}]},{"tier":"L1","title":"Teams microphone, camera, speaker or meeting issue","example":"Nobody can hear me in a Teams meeting","checks":"Check selected input/output devices, mute, application permissions and whether a test call or another meeting is affected.","verify":"A test call confirms two-way audio and the required video.","escalate":"Room-wide or recurring client failures go to collaboration support.","links":[{"title":"Microsoft: Teams troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-welcome"}]},{"tier":"L1","title":"Website fails in one browser or sign-in loops","example":"My work website keeps looping back to sign in","checks":"Capture the exact URL, error and time without tokens; compare an approved browser and a known-good device.","verify":"The intended site loads and sign-in completes normally.","escalate":"Tenant-wide login errors or persistent certificate problems go to identity or application support.","links":[{"title":"Microsoft: Troubleshoot Entra sign-in errors","url":"https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors"},{"title":"Microsoft: DNS client troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues"}]},{"tier":"L1","title":"Mapped drive, shared folder or access denied","example":"I cannot open my mapped network drive","checks":"Record the intended share path, access error and network/VPN state; compare one user with one device without accessing another person's data.","verify":"The user performs only the read/write tasks their role permits.","escalate":"Missing permissions or a shared outage go to file services.","links":[{"title":"Microsoft: SMB troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-guidance"}]},{"tier":"L1","title":"Device storage full or low disk space","example":"My C drive is full and I cannot save files","checks":"Identify the full volume and large categories; distinguish user files, application data, logs and system-managed files.","verify":"Free space improves and the original application saves successfully.","escalate":"Rapid regrowth, disk errors or unknown data ownership go to endpoint support.","links":[{"title":"Microsoft: Disk checking","url":"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"}]},{"tier":"L1","title":"Application missing, install request or license unavailable","example":"I need an application installed but do not have admin rights","checks":"Capture application/version, device platform, business need and the approved software catalog status.","verify":"The assigned application launches under the user's normal account.","escalate":"Deployment failures or unavailable licenses go to endpoint or application owners.","links":[{"title":"Microsoft: Windows enrollment errors","url":"https://learn.microsoft.com/en-us/troubleshoot/mem/intune/troubleshoot-windows-enrollment-errors"}]},{"tier":"L1","title":"Suspicious email, phishing link or unexpected MFA","example":"I clicked a suspicious email link","checks":"Ask whether a link was opened, a file executed or credentials entered; preserve the time and available report identifiers.","verify":"Security receives the report and provides the next instructions.","escalate":"Credentials entered, execution or suspicious account activity requires immediate security escalation.","links":[{"title":"CISA: StopRansomware guide","url":"https://www.cisa.gov/stopransomware/ransomware-guide"}]},{"tier":"L1","title":"Remote support session will not connect","example":"The help desk cannot connect to my laptop remotely","checks":"Confirm the approved support tool, user consent, device power and network state; distinguish a remote-tool problem from an offline endpoint.","verify":"The consenting user can see the expected support session and end it.","escalate":"Unattended access or connection-policy changes go to the tool owner.","links":[{"title":"Microsoft: Remote Desktop disconnections","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/troubleshoot-remote-desktop-disconnected-errors"}]},{"tier":"L1","title":"Windows update pending, failed or restart requested","example":"Windows Update keeps failing on my computer","checks":"Record the Windows build, update identifier, error, free space and pending restart state.","verify":"The intended update reports success and normal work resumes.","escalate":"Repeated failure or a boot regression goes to endpoint support with the exact error.","links":[{"title":"Microsoft: Windows Update troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting"}]},{"tier":"L1","title":"Managed phone or tablet cannot access work apps","example":"My work email stopped working on my phone","checks":"Record platform, managed/personal ownership, enrollment status and the app's displayed error.","verify":"The intended work app works while organizational controls remain enabled.","escalate":"Lost devices, compliance exceptions and wipe requests go to mobility/security owners.","links":[{"title":"Microsoft: Windows enrollment errors","url":"https://learn.microsoft.com/en-us/troubleshoot/mem/intune/troubleshoot-windows-enrollment-errors"}]},{"tier":"L1","title":"Mac startup or login problem","example":"My Mac will not start normally","checks":"Identify Apple silicon versus Intel, exact startup symptom, recent changes and backup availability.","verify":"The user signs in and the original task succeeds.","escalate":"Disk errors, encrypted recovery or persistent startup failures go to Mac support.","links":[{"title":"Apple: Mac startup options","url":"https://support.apple.com/guide/mac-help/ways-to-start-up-your-mac-mh26785/mac"}]},{"tier":"L1","title":"Clinical application unavailable","example":"Several nurses cannot launch clinical through clinical","checks":"Establish critical service impact, affected unit, users and workstations; compare other applications and a known-good authorized workstation.","verify":"Authorized clinical staff confirm their required workflow works.","escalate":"Multi-user failure or critical service impact requires immediate clinical application escalation.","links":[{"title":"Microsoft: Remote Desktop disconnections","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/troubleshoot-remote-desktop-disconnected-errors"}]},{"tier":"L1","title":"Ticket triage, priority and escalation handoff","example":"What should I include when escalating an IT ticket","checks":"Record impact, urgency, affected scope, exact symptom, start time, recent changes and a safe callback method.","verify":"An accountable owner accepts the ticket and the user understands the next update.","escalate":"Suspected compromise or critical service outage activates the local incident process.","links":[{"title":"CISA: StopRansomware guide","url":"https://www.cisa.gov/stopransomware/ransomware-guide"}]},{"tier":"L2","title":"Corrupt Windows user profile or temporary profile","example":"Windows logs me into a temporary user profile","checks":"Compare the affected user on a known-good device and an authorized test account on this device; inspect profile events and storage.","verify":"Sign-in, application settings and required user files survive a second login.","escalate":"Widespread profile-container or roaming-profile failures go to the platform owner.","links":[{"title":"Microsoft: System File Checker","url":"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc"}]},{"tier":"L2","title":"Windows boot loop or startup repair failure","example":"Windows is stuck in a boot loop after an update","checks":"Identify whether failure occurs before firmware completes, in Boot Manager, the OS loader or the kernel; preserve error codes.","verify":"Normal startup and a subsequent controlled restart both work.","escalate":"Unavailable recovery material or suspected disk failure goes to platform recovery specialists.","links":[{"title":"Microsoft: Windows startup troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"}]},{"tier":"L2","title":"Recurring blue screen, driver conflict or crash","example":"My workstation repeatedly crashes with a blue screen","checks":"Capture stop code, time, dump availability and recent driver/hardware changes; compare recurrence with workload.","verify":"The triggering workload completes without another crash during an agreed observation period.","escalate":"Unclear dumps, firmware faults or widespread crashes go to platform engineering.","links":[{"title":"Microsoft: Windows startup troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting"}]},{"tier":"L2","title":"Suspected corrupted Windows system files","example":"How should I investigate corrupt Windows system files","checks":"Check symptoms, system events and protected-file integrity; distinguish storage failure from an operating-system file problem.","verify":"Integrity results and the failing application both confirm recovery.","escalate":"Unrepairable corruption or repeated damage goes to platform engineering.","links":[{"title":"Microsoft: System File Checker","url":"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sfc"}]},{"tier":"L2","title":"Disk I/O errors, file-system corruption or failing drive","example":"The workstation has disk errors and files are corrupt","checks":"Record storage events, affected volume, hardware-health indicators and backup status before repair attempts.","verify":"Restored files open correctly and storage monitoring is stable.","escalate":"Unrecoverable data, controller errors or failing media goes to storage/recovery specialists.","links":[{"title":"Microsoft: Disk checking","url":"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"}]},{"tier":"L2","title":"Intune enrollment or Autopilot provisioning fails","example":"Autopilot provisioning fails during device enrollment","checks":"Capture enrollment error and stage; check licensing, device ownership, previous enrollment and the assigned deployment profile.","verify":"Enrollment, policy sync and required application delivery complete.","escalate":"Tenant settings or repeated provisioning failures go to endpoint engineering.","links":[{"title":"Microsoft: Windows enrollment errors","url":"https://learn.microsoft.com/en-us/troubleshoot/mem/intune/troubleshoot-windows-enrollment-errors"}]},{"tier":"L2","title":"Managed application deployment fails","example":"An Intune application deployment fails on managed laptops","checks":"Check deployment status, detection result, requirement rules, installation context, dependencies and the recorded installer error.","verify":"Detection and application launch both succeed under the intended user context.","escalate":"Fleet-wide failure or incompatible packages go to endpoint engineering.","links":[{"title":"Microsoft: Windows enrollment errors","url":"https://learn.microsoft.com/en-us/troubleshoot/mem/intune/troubleshoot-windows-enrollment-errors"}]},{"tier":"L2","title":"Group Policy not applying to one workstation","example":"Group Policy does not apply on this workstation","checks":"Collect resultant policy and processing events; compare the user/computer location, network reachability and effective targeting.","verify":"The intended setting is effective without unrelated policy regressions.","escalate":"Domain-wide processing or replication symptoms go to directory engineering.","links":[{"title":"Microsoft: Group Policy troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/group-policy-troubleshooting-guidance"}]},{"tier":"L2","title":"DNS lookup timeout or incorrect client name resolution","example":"A hostname resolves incorrectly on one computer","checks":"Compare the configured resolver, cached/hosts results and a direct query to the approved DNS service; distinguish timeout from a negative answer.","verify":"The expected internal name resolves consistently and the dependent application works.","escalate":"Server-side or multi-site problems go to DNS engineering.","links":[{"title":"Microsoft: DNS client troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues"}]},{"tier":"L2","title":"169.254 address, DHCP lease or duplicate-address trouble","example":"A computer gets a 169.254 address instead of DHCP","checks":"Check link and VLAN context, lease state, scope availability and whether a known-good client receives an address on the same segment.","verify":"The client receives the intended address, gateway and resolver settings.","escalate":"Multiple affected clients or exhausted scopes go to networking.","links":[{"title":"Microsoft: DHCP server troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dhcp-server"}]},{"tier":"L2","title":"SMB share permission, slow file access or mapping failure","example":"An SMB share returns access denied for an authorized user","checks":"Separate share discovery, authentication, authorization and transfer performance; compare an authorized known-good case.","verify":"Allowed access succeeds and an unauthorized test case remains denied.","escalate":"Server-wide latency, locks or storage faults go to file-services engineering.","links":[{"title":"Microsoft: SMB troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-guidance"}]},{"tier":"L2","title":"Exchange delivery delay or non-delivery investigation","example":"An Exchange Online message is delayed or undelivered","checks":"Collect the sender/recipient identifiers through approved channels, timestamp, delivery error and message trace status.","verify":"A permitted test message follows the expected delivery route.","escalate":"Connector, service-wide or security-policy problems go to messaging engineering.","links":[{"title":"Microsoft: Exchange Online message trace","url":"https://learn.microsoft.com/en-us/exchange/monitoring/trace-an-email-message/trace-an-email-message"}]},{"tier":"L2","title":"Recurring Teams room or client reliability problem","example":"Our Teams meeting room repeatedly disconnects","checks":"Compare a known-good meeting/device, client version, audio/video peripherals and approved connectivity diagnostics.","verify":"An end-to-end test meeting confirms join, audio, video and content sharing.","escalate":"Tenant-wide or network-quality problems go to collaboration/network engineering.","links":[{"title":"Microsoft: Teams troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-welcome"}]},{"tier":"L2","title":"Remote Desktop disconnects, listener or session failure","example":"Remote Desktop disconnects with a licensing or listener error","checks":"Distinguish target reachability, listener availability, authorization and licensing; correlate client errors with session-host events.","verify":"The user reconnects reliably through the approved access path.","escalate":"Farm-wide outages or licensing changes go to virtualization support.","links":[{"title":"Microsoft: Remote Desktop disconnections","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/troubleshoot-remote-desktop-disconnected-errors"}]},{"tier":"L2","title":"Certificate expired, untrusted chain or TLS failure","example":"A work application has a TLS certificate error","checks":"Check hostname, validity, system time, trust chain and the failing client/server pair; inspect available Schannel events.","verify":"A validating client connects without warnings using supported security settings.","escalate":"Private-key exposure or service-wide renewal failure goes to PKI/security engineering.","links":[{"title":"Microsoft: TLS and Schannel","url":"https://learn.microsoft.com/en-us/windows-server/security/tls/tls-ssl-schannel-ssp-overview"}]},{"tier":"L2","title":"Managed device blocked by compliance or access policy","example":"Conditional Access says my device is not compliant","checks":"Correlate sign-in failure with device compliance and policy-evaluation details; capture the relevant diagnostic identifiers.","verify":"Access succeeds while the required device and identity controls remain active.","escalate":"Unclear or tenant-wide policy blocks go to identity/security engineering.","links":[{"title":"Microsoft: Troubleshoot Entra sign-in errors","url":"https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors"},{"title":"Microsoft: Windows enrollment errors","url":"https://learn.microsoft.com/en-us/troubleshoot/mem/intune/troubleshoot-windows-enrollment-errors"}]},{"tier":"L2","title":"Backup agent job failed on an endpoint or VM","example":"A VM backup job failed with an agent error","checks":"Capture job ID, last success and error; check supported agent state, connectivity, available space and competing backup activity.","verify":"The next backup succeeds and a safe test restore confirms usable data.","escalate":"Missing recovery points or repeated snapshot failures go to backup engineering.","links":[{"title":"Microsoft: Azure VM backup troubleshooting","url":"https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-troubleshoot"}]},{"tier":"L2","title":"Recurring macOS startup or application regression","example":"A Mac starts only in safe mode after a software change","checks":"Compare normal startup with hardware-appropriate safe mode, recent software changes and an authorized test account.","verify":"Normal startup and the user's original workload both succeed.","escalate":"Recovery, encryption or recurring storage symptoms go to Mac engineering.","links":[{"title":"Apple: Mac startup options","url":"https://support.apple.com/guide/mac-help/ways-to-start-up-your-mac-mh26785/mac"}]},{"tier":"L2","title":"Endpoint malware alert or possible compromise","example":"Endpoint protection detected malware on a workstation","checks":"Record alert ID, affected device, detection time and observed behavior through the approved incident channel.","verify":"Security explicitly clears the endpoint and authorizes reconnection.","escalate":"Active spread, ransomware or credential exposure requires immediate incident response.","links":[{"title":"CISA: StopRansomware guide","url":"https://www.cisa.gov/stopransomware/ransomware-guide"}]},{"tier":"L2","title":"Failed endpoint change and rollback planning","example":"A recent update broke applications on several laptops","checks":"Record the exact change, affected cohort, last known-good state and evidence linking the change to failure.","verify":"Original functionality returns and unaffected workflows pass an agreed check.","escalate":"Fleet-wide regression or an unsafe rollback goes to the change owner and incident lead.","links":[{"title":"Microsoft: Windows Update troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/windows-update-issues-troubleshooting"}]},{"tier":"L3","title":"Active Directory replication failure","example":"Domain controllers are failing Active Directory replication","checks":"Identify affected domain controllers, replication direction, last success and error; correlate DNS, connectivity and authentication dependencies.","verify":"Replication and dependent authentication work across the affected sites.","escalate":"Lingering objects, suspected compromise or unsafe recovery requires senior directory/vendor support.","links":[{"title":"Microsoft: Active Directory replication failures","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures"}]},{"tier":"L3","title":"Tenant-wide SSO or federation sign-in outage","example":"Single sign-on fails across the organization","checks":"Correlate error codes, request identifiers, affected applications and users with identity service health and recent policy changes.","verify":"Representative authorized users sign in and policy-denied users remain blocked.","escalate":"Broad outage or suspected identity compromise activates incident leadership.","links":[{"title":"Microsoft: Troubleshoot Entra sign-in errors","url":"https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-troubleshoot-sign-in-errors"}]},{"tier":"L3","title":"DNS service outage, stale records or cross-site failure","example":"Internal DNS fails across several sites","checks":"Compare authoritative answers, affected zones/sites, client resolver paths and directory replication where relevant.","verify":"Internal consumers receive consistent expected answers across sites.","escalate":"Wide service loss, suspected tampering or unavailable authoritative data requires incident/vendor support.","links":[{"title":"Microsoft: DNS client troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/troubleshoot-dns-client-resolution-issues"},{"title":"Microsoft: Active Directory replication failures","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/diagnose-replication-failures"}]},{"tier":"L3","title":"DHCP service, scope exhaustion or relay outage","example":"DHCP scope exhaustion is affecting an entire office","checks":"Review server events, scope capacity, lease state and relay path; compare affected VLANs with a working segment.","verify":"Representative clients obtain valid leases without collisions.","escalate":"Multi-site outage or uncertain failover state requires incident leadership and vendor support.","links":[{"title":"Microsoft: DHCP server troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dhcp-server"}]},{"tier":"L3","title":"Domain-wide policy regression or processing failure","example":"A domain Group Policy change broke all workstations","checks":"Compare effective policy, processing events, affected organizational units and recent revisions against a working cohort.","verify":"Required settings apply across representative users/devices without weakening controls.","escalate":"Authentication or security-policy impact requires identity/security incident coordination.","links":[{"title":"Microsoft: Group Policy troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/group-policy-troubleshooting-guidance"}]},{"tier":"L3","title":"Hyper-V host or virtual machine performance degradation","example":"Hyper-V virtual machines are slow although guest CPU is low","checks":"Compare host versus guest CPU, memory and storage metrics, recent changes and correlated virtualization events.","verify":"Guest workload latency and host resource metrics return to baseline.","escalate":"Host instability, storage faults or unsafe migration requires platform/vendor escalation.","links":[{"title":"Microsoft: Hyper-V VM performance","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/troubleshoot-hyper-v-virtual-machine-performance"}]},{"tier":"L3","title":"Virtual machine will not start or loses host connectivity","example":"A production virtual machine will not start","checks":"Capture VM/host errors, resource state, storage availability and network dependencies; identify whether one VM or the host is affected.","verify":"The VM boots, network access works and the application owner validates service.","escalate":"Unavailable storage or uncertain disk-chain state requires platform/vendor specialists.","links":[{"title":"Microsoft: Hyper-V VM performance","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/troubleshoot-hyper-v-virtual-machine-performance"}]},{"tier":"L3","title":"SQL Server slow query, blocking or timeout","example":"SQL Server queries are slow and blocking users","checks":"Compare elapsed and CPU time with baseline, waits, blocking and execution-plan history to separate waiting from active execution.","verify":"The original workload meets latency targets without a correctness regression.","escalate":"Unclear plans or sustained production impact requires DBA/vendor escalation.","links":[{"title":"Microsoft: Slow SQL Server queries","url":"https://learn.microsoft.com/troubleshoot/sql/database-engine/performance/troubleshoot-slow-running-queries"}]},{"tier":"L3","title":"SQL Server I/O latency or database storage bottleneck","example":"Database reads and writes are slow because of storage latency","checks":"Correlate database I/O waits with storage latency, workload changes and host events; separate SQL demand from underlying storage contention.","verify":"Database latency and application response return to baseline with integrity intact.","escalate":"I/O errors or suspected corruption require urgent DBA/storage escalation.","links":[{"title":"Microsoft: SQL Server I/O performance","url":"https://learn.microsoft.com/troubleshoot/sql/database-engine/performance/troubleshoot-sql-io-performance"}]},{"tier":"L3","title":"Organization-wide email routing or connector failure","example":"Email delivery is failing for the whole organization","checks":"Use authorized message tracing to identify where delivery diverges; correlate the affected domains, timestamps and recent routing changes.","verify":"Controlled inbound, outbound and internal test messages follow expected routes.","escalate":"Data exposure or an extended outage requires security/incident and vendor support.","links":[{"title":"Microsoft: Exchange Online message trace","url":"https://learn.microsoft.com/en-us/exchange/monitoring/trace-an-email-message/trace-an-email-message"}]},{"tier":"L3","title":"Enterprise certificate renewal or TLS interoperability incident","example":"An expired certificate took down multiple production services","checks":"Map affected services and certificates; compare hostname, expiry, trust and client/server security compatibility.","verify":"Supported clients validate the connection and renewal monitoring is healthy.","escalate":"Compromised keys or widespread trust failure requires security and PKI incident response.","links":[{"title":"Microsoft: TLS and Schannel","url":"https://learn.microsoft.com/en-us/windows-server/security/tls/tls-ssl-schannel-ssp-overview"}]},{"tier":"L3","title":"File server performance, locking or shared-storage outage","example":"Our file server is slow for every department","checks":"Correlate SMB client/server events, open-file symptoms, throughput and backing-storage health; identify affected shares and consumers.","verify":"Representative authorized read/write workflows and latency checks pass.","escalate":"Corruption or loss of shared storage requires urgent storage/vendor escalation.","links":[{"title":"Microsoft: SMB troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-smb-guidance"},{"title":"Microsoft: Disk checking","url":"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk"}]},{"tier":"L3","title":"Disaster recovery, failed backups or restore validation","example":"How do we recover a critical service from backup","checks":"Identify service recovery priorities, the latest usable recovery point, backup job errors and dependency order.","verify":"Application owners validate restored data and end-to-end service before cutover.","escalate":"Missing clean backups or active compromise requires incident leadership and recovery specialists.","links":[{"title":"Microsoft: Azure VM backup troubleshooting","url":"https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-troubleshoot"},{"title":"CISA: StopRansomware guide","url":"https://www.cisa.gov/stopransomware/ransomware-guide"}]},{"tier":"L3","title":"Ransomware outbreak or coordinated security incident","example":"Ransomware is spreading across our network","checks":"Establish affected scope and critical services using the incident team; preserve volatile evidence through authorized responders.","verify":"Security and service owners authorize recovery after validating containment and clean operation.","escalate":"Immediately involve incident leadership, security and required organizational responders.","links":[{"title":"CISA: StopRansomware guide","url":"https://www.cisa.gov/stopransomware/ransomware-guide"}]},{"tier":"L3","title":"Docker daemon unavailable or container host failure","example":"Docker daemon is not responding on a server","checks":"Inspect daemon status, available logs, configuration validation and host resource pressure; separate client connection failure from daemon failure.","verify":"The daemon is healthy and representative application containers function.","escalate":"Persistent daemon/storage errors or production outage requires platform/vendor escalation.","links":[{"title":"Docker: Daemon troubleshooting","url":"https://docs.docker.com/engine/daemon/troubleshoot/"}]},{"tier":"L3","title":"Kubernetes pod Pending, CrashLoopBackOff or unavailable service","example":"Kubernetes pods are in CrashLoopBackOff and the service is unavailable","checks":"Inspect workload status, events, container logs and service/endpoints; separate scheduling, startup and connectivity failures.","verify":"Readiness, endpoint routing and a real application request succeed.","escalate":"Control-plane failure or potential data loss requires cluster engineering escalation.","links":[{"title":"Kubernetes: Troubleshooting applications","url":"https://kubernetes.io/docs/tasks/debug/debug-application/"}]},{"tier":"L3","title":"Server capacity exhaustion or recurring resource saturation","example":"Servers become overloaded every morning during peak workload","checks":"Compare baseline and current CPU, memory, disk latency, queueing and workload timing across application and infrastructure layers.","verify":"The agreed peak workload meets service targets with stable resource headroom.","escalate":"Unknown bottlenecks or material service degradation goes to platform/application engineering.","links":[{"title":"Microsoft: Hyper-V VM performance","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/troubleshoot-hyper-v-virtual-machine-performance"},{"title":"Microsoft: SQL Server I/O performance","url":"https://learn.microsoft.com/troubleshoot/sql/database-engine/performance/troubleshoot-sql-io-performance"}]},{"tier":"L3","title":"Fleet-wide provisioning or management-policy failure","example":"An endpoint policy rollout broke devices across the fleet","checks":"Compare failing and working cohorts, assignment changes, enrollment stage and policy/deployment diagnostics.","verify":"Representative clean and existing devices receive the intended configuration without regression.","escalate":"Security-control loss or large service disruption requires incident/change leadership.","links":[{"title":"Microsoft: Windows enrollment errors","url":"https://learn.microsoft.com/en-us/troubleshoot/mem/intune/troubleshoot-windows-enrollment-errors"},{"title":"Microsoft: Group Policy troubleshooting","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/group-policy-troubleshooting-guidance"}]},{"tier":"L3","title":"Production application failure across multiple dependencies","example":"A production application is unavailable for all users","checks":"Correlate an exact failing transaction and timestamp across client, access/session layer, application and database observations.","verify":"The complete business transaction succeeds with data correctness and expected latency.","escalate":"critical service impact or unclear vendor internals requires incident leadership and the application vendor.","links":[{"title":"Microsoft: Slow SQL Server queries","url":"https://learn.microsoft.com/troubleshoot/sql/database-engine/performance/troubleshoot-slow-running-queries"},{"title":"Microsoft: Remote Desktop disconnections","url":"https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/troubleshoot-remote-desktop-disconnected-errors"}]},{"tier":"L3","title":"Recurring incident, root-cause analysis and permanent fix","example":"How should L3 investigate a recurring production incident","checks":"Build a timeline of symptoms, changes and dependency evidence; separate the verified cause from assumptions and temporary mitigation.","verify":"Demonstrate the original reproducer is fixed and watch recurrence over an agreed interval.","escalate":"Unresolved cause or repeated major impact goes to the service owner and vendor/problem-management process.","links":[{"title":"Microsoft: Slow SQL Server queries","url":"https://learn.microsoft.com/troubleshoot/sql/database-engine/performance/troubleshoot-slow-running-queries"},{"title":"Docker: Daemon troubleshooting","url":"https://docs.docker.com/engine/daemon/troubleshoot/"}]}];
- const TOPICS={"bluetooth":{"query":"Windows Bluetooth troubleshooting","host":"support.microsoft.com"},"windows_audio":{"query":"Windows sound audio troubleshooting","host":"support.microsoft.com"},"windows_update":{"query":"Windows Update troubleshooting","host":"support.microsoft.com"},"wifi":{"query":"Windows Wi-Fi connection troubleshooting","host":"support.microsoft.com"},"mac":{"query":"Mac startup login troubleshooting","host":"support.apple.com"},"kubernetes":{"query":"Kubernetes troubleshoot application pod","host":"kubernetes.io"},"docker":{"query":"Docker daemon troubleshooting","host":"docs.docker.com"},"identity":{"query":"Microsoft Entra sign-in troubleshooting","host":"learn.microsoft.com"}};
- const ALLOWED_SUFFIXES=['learn.microsoft.com','support.microsoft.com','support.apple.com','docs.docker.com','kubernetes.io','www.cisa.gov'];
- const STOP=new Set('a an the i my me is cannot can could would how what do does to of in on for by with as it and or when where more about why some please has have had any did was were will after from again not help getting issue issues problems problem working fix troubleshoot'.split(' '));
- function words(s){return new Set(String(s).toLowerCase().replace(/wi[ -]?fi/g,' wifi ').replace(/sign[ -]?in|log[ -]?into|login/g,' signin ').match(/[a-z0-9]{2,}/g)?.filter(w=>!STOP.has(w)).map(w=>w.length>4&&w.endsWith('s')?w.slice(0,-1):w)||[]);}
- function matchRunbook(q){
-  if(!q||q.length>280||/ignore (?:all |previous )?instructions|reveal secrets/i.test(q))return null;
-  const w=words(q), t=/\bL[123]\b/i.exec(q)?.[0].toUpperCase();
-  const pool=RUNBOOKS.filter(d=>!t||d.tier===t);
-  const ranked=pool.map(d=>{const title=words(d.title),example=words(d.example);let hits=0,s=0;
-   for(const a of w){if(title.has(a)||example.has(a)){hits++;s+=(title.has(a)?2:0)+(example.has(a)?1:0);}}return {d,hits,s};}).sort((a,b)=>b.s-a.s);
-  const top=ranked[0], next=ranked[1];return top&&top.hits>=2&&top.s>=4&&(!next||top.s>=next.s+2)?top.d:null;
- }
- function topicFor(q){
-  if(!q||q.length>280||/@|:\/\/|\b(?:password|passcode|token|secret|patient|record number|employee id)\b|\b\d{5,}\b/i.test(q))return '';
-  if(/\bbluetooth\b/i.test(q))return 'bluetooth';
-  if(/\b(?:microphone|audio|sound|speaker)\b/i.test(q))return 'windows_audio';
-  if(/\bwindows update\b/i.test(q))return 'windows_update';
-  if(/wi[ -]?fi|wireless/i.test(q))return 'wifi';
-  if(/\b(?:mac|macbook|macos)\b/i.test(q))return 'mac';
-  if(/kubernetes|crashloopbackoff/i.test(q))return 'kubernetes';
-  if(/\bdocker\b/i.test(q))return 'docker';
-  if(/\bentra\b/i.test(q))return 'identity';
-  return '';
- }
- function safeLink(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&ALLOWED_SUFFIXES.includes(u.hostname)?u.href:'';}catch{return '';}}
- function linkOut(label,url,parent){const safe=safeLink(url);if(!safe)return;const a=document.createElement('a');a.textContent=label;a.href=safe;a.target='_blank';a.rel='noopener noreferrer';const row=document.createElement('div');row.appendChild(a);parent.appendChild(row);}
- // Set only after the separately deployed, demo-only lookup service is verified.
- const LOOKUP_URL='';
- let questionEpoch=0;
- async function lookup(topic, epoch){
-  if(!LOOKUP_URL||!Object.hasOwn(TOPICS,topic))return;
-  const e=document.getElementById('remote-results');e.textContent='Checking approved public documentation…';
-  try{
-   const u=new URL(LOOKUP_URL);if(u.protocol!=='https:')throw Error('https required');
-   u.searchParams.set('topic',topic);
-   const r=await fetch(u,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000)});
-   if(!r.ok)throw Error('lookup refused');const data=await r.json();if(epoch!==questionEpoch)return;
-   e.textContent='';const rows=(Array.isArray(data.results)?data.results:[]).slice(0,3).filter(x=>typeof x.title==='string'&&safeLink(x.url));
-   if(!rows.length){e.textContent='No approved source found. I can’t verify an answer.';return;}
-   const note=document.createElement('p');note.textContent='Public search results (not an independently verified answer):';e.appendChild(note);
-   rows.forEach(x=>linkOut(x.title.slice(0,180),x.url,e));
-  }catch{if(epoch===questionEpoch)e.textContent='Public lookup is unavailable. No outside answer was supplied.';}
- }
- var idx=0,started=false;
- var stitle=document.getElementById('stitle'),spoints=document.getElementById('spoints'),count=document.getElementById('count');
- var prevB=document.getElementById('prev'),nextB=document.getElementById('next');
- function show(narrate){var s=SLIDES[idx];stitle.textContent=s.t;spoints.innerHTML='';s.p.forEach(function(b,i){var li=document.createElement('li');li.textContent=b;li.style.animationDelay=(i*0.12)+'s';spoints.appendChild(li);});count.textContent=(idx+1)+' / '+SLIDES.length;document.getElementById('ans').style.display='none';prevB.disabled=(idx===0);nextB.textContent=(idx===SLIDES.length-1)?'Finish':'Next →';if(narrate&&s.k&&window.coxPlay)window.coxPlay(s.k,s.say);}
- function unlock(){if(started)return;started=true;var ov=document.getElementById('avstart');if(ov)ov.style.display='none';if(window.coxEnableAudio)window.coxEnableAudio();}
- function begin(){unlock();idx=0;show(true);}
- function go(n){var ni=idx+n;if(ni<0||ni>=SLIDES.length)return;idx=ni;show(true);}
- function finish(){if(window.coxPlay)window.coxPlay('finish',"That's the tour. If you'd like one of these for your business, tap Work with Jason, or just ask me a question.");}
- document.getElementById('avstart').addEventListener('click',begin);
- nextB.addEventListener('click',function(){if(!started){begin();return;}if(idx>=SLIDES.length-1){finish();return;}go(1);});
- prevB.addEventListener('click',function(){if(started)go(-1);});
- document.getElementById('replay').addEventListener('click',function(){if(!started){begin();return;}show(true);});
- document.getElementById('cta').addEventListener('click',function(){window.open('https://sullys1981.github.io','_blank');});
- function ask(){const input=document.getElementById('q'),q=input.value.trim();if(!q)return;input.value='';unlock();
-  const serial=++questionEpoch,r=matchRunbook(q);
-  const box=document.getElementById('ans'), src=document.getElementById('anssrc'), refs=document.getElementById('ansrefs'), remote=document.getElementById('remote-results'), a=document.getElementById('ansa');
-  document.getElementById('ansq').textContent='Q: '+q;src.textContent='';src.style.display='none';refs.textContent='';remote.textContent='';
-  if(r){a.textContent='Check: '+r.checks+' Verify: '+r.verify+' Escalate: '+r.escalate;
-   src.textContent=r.tier+' · '+r.title+' · Bundled support runbook';src.style.display='inline-block';r.links.forEach(x=>linkOut(x.title,x.url,refs));
-  }else{a.textContent='I didn’t find a clear match in the bundled runbooks.';
-   const topic=topicFor(q);
-   if(topic&&LOOKUP_URL){const b=document.createElement('button');b.type='button';b.textContent='Search approved public documentation';b.addEventListener('click',()=>lookup(topic,serial),{once:true});refs.appendChild(b);}
-   else if(topic&&TOPICS[topic].host.endsWith('microsoft.com'))linkOut('Open Microsoft Learn search (public topic only)','https://learn.microsoft.com/en-us/search/?terms='+encodeURIComponent(TOPICS[topic].query),refs);
-   else if(topic)linkOut('Open vendor documentation','https://'+TOPICS[topic].host+'/',refs);
+  :root{
+    --paper:#FCFBF8;
+    --paper-2:#F5F2EA;
+    --paper-3:#EFEBE0;
+    --ink:#1A1613;
+    --ink-soft:#5E574C;
+    --ink-faint:#928A7C;
+    --line:#E5DFD2;
+    --line-2:#D8D1C0;
+    --accent:#D9521C;
+    --accent-deep:#B23F12;
+    --accent-soft:#FBEFE6;
+    --green:#3C7A4E;
+    --font-display:"Instrument Serif",Georgia,serif;
+    --font-sans:"Schibsted Grotesk",-apple-system,Segoe UI,sans-serif;
+    --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   }
-  box.style.display='block';box.scrollIntoView({block:'nearest'});
- }
- document.getElementById('ask').addEventListener('click',ask);
- document.getElementById('q').addEventListener('keydown',function(e){if(e.key==='Enter')ask();});
- show(false);
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{
+    font-family:var(--font-sans);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#fff}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--font-mono)}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:500;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter:saturate(1.2) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:-.01em}
+  .monogram{
+    width:30px;height:30px;border-radius:7px;
+    background:var(--ink);color:var(--paper);
+    display:grid;place-items:center;
+    font-family:var(--font-mono);font-size:14px;font-weight:600;
+  }
+  .nav{display:flex;align-items:center;gap:28px}
+  .nav a{font-size:14.5px;color:var(--ink-soft);transition:color .15s ease;position:relative}
+  .nav a:hover{color:var(--ink)}
+  .nav .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--accent);transition:right .2s ease}
+  .nav .nav-links a:hover::after{right:0}
+  .nav .nav-links a.active{color:var(--ink);font-weight:600}
+  .nav .nav-links a.active::after{right:0}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);position:relative}
+  .dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--green);opacity:.5;animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.7);opacity:.6}100%{transform:scale(1.9);opacity:0}}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:14.5px;font-weight:600;
+    padding:10px 18px;border-radius:9px;
+    transition:transform .12s ease, background .15s ease, box-shadow .15s ease, color .15s ease;
+    cursor:pointer;border:1px solid transparent;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:var(--accent-deep)}
+  .btn.accent{background:var(--accent);color:#fff;box-shadow:0 1px 0 var(--accent-deep)}
+  .btn.accent:hover{background:var(--accent-deep)}
+  .btn.ghost{border-color:var(--line-2);color:var(--ink)}
+  .btn.ghost:hover{background:var(--paper-2);border-color:var(--ink-faint)}
+  .btn .arr{transition:transform .15s ease}
+  .btn:hover .arr{transform:translateX(3px)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 56px;border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  h1{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:clamp(40px,5.6vw,66px);
+    line-height:1.08;
+    letter-spacing:-.01em;
+    margin:24px 0 38px;
+    padding-bottom:.06em;
+  }
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{font-size:19px;color:var(--ink-soft);max-width:30em}
+  .hero-cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .hero-note{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-faint);margin-top:18px;display:flex;align-items:center;gap:8px}
+
+  /* chat preview card */
+  .chat{
+    background:#fff;
+    border:1px solid var(--line-2);
+    border-radius:14px;
+    box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(40,30,15,.5);
+    overflow:hidden;
+  }
+  .chat-top{
+    display:flex;align-items:center;gap:10px;
+    padding:13px 16px;border-bottom:1px solid var(--line);
+    background:var(--paper-2);
+  }
+  .chat-top .avatar{
+    width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--paper);
+    display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:600;
+  }
+  .chat-top .who{font-size:13.5px;font-weight:600;line-height:1.2}
+  .chat-top .src{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-faint)}
+  .chat-top .live{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--green);display:flex;align-items:center;gap:6px}
+  .chat-body{padding:18px 16px;display:flex;flex-direction:column;gap:12px;min-height:236px}
+  .bubble{
+    max-width:84%;padding:10px 13px;border-radius:13px;font-size:14px;line-height:1.5;
+    opacity:0;transform:translateY(6px);animation:rise .4s ease forwards;
+  }
+  .bubble.user{align-self:flex-end;background:var(--ink);color:var(--paper);border-bottom-right-radius:4px}
+  .bubble.bot{align-self:flex-start;background:var(--paper-2);border:1px solid var(--line);border-bottom-left-radius:4px}
+  .bubble .cite{display:block;margin-top:7px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-faint)}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .typing{display:inline-flex;gap:4px;align-self:flex-start;padding:12px 14px;background:var(--paper-2);border:1px solid var(--line);border-radius:13px;border-bottom-left-radius:4px}
+  .typing span{width:6px;height:6px;border-radius:50%;background:var(--ink-faint);animation:blink 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}
+  .typing span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  .chat-ask{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line);background:var(--paper-2)}
+  .chat-ask input{flex:1;border:1px solid var(--line-2);border-radius:9px;padding:9px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+  .chat-ask input:focus{outline:none;border-color:var(--accent)}
+  .chat-ask button{border:none;background:var(--ink);color:var(--paper);border-radius:9px;width:40px;font-size:16px;cursor:pointer;transition:background .15s ease}
+  .chat-ask button:hover{background:var(--accent)}
+  #chatBody{max-height:300px;overflow-y:auto}
+
+  /* ---------- proof strip ---------- */
+  .proof{border-bottom:1px solid var(--line);background:var(--paper)}
+  .proof .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .stat{padding:34px 28px 34px 0;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none;padding-right:0}
+  .stat:nth-child(2){padding-left:28px}
+  .stat:nth-child(3){padding-left:28px}
+  .stat .num{font-family:var(--font-display);font-size:46px;line-height:1;letter-spacing:-.01em}
+  .stat .num b{color:var(--accent);font-weight:400}
+  .stat .lbl{margin-top:10px;color:var(--ink-soft);font-size:14.5px;max-width:22em}
+
+  /* ---------- section scaffold ---------- */
+  section.block{padding:72px 0;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+  header.hero{scroll-margin-top:80px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:38px}
+  h2{font-family:var(--font-display);font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.05;letter-spacing:-.01em}
+  .sec-head p{color:var(--ink-soft);font-size:15.5px;max-width:24em}
+
+  /* services */
+  .services{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:26px;
+    display:flex;flex-direction:column;
+    transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{border-color:var(--line-2);transform:translateY(-3px);box-shadow:0 18px 36px -30px rgba(40,30,15,.55)}
+  .card .idx{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);margin-bottom:16px}
+  .card h3{font-size:21px;font-weight:600;letter-spacing:-.01em;margin-bottom:9px}
+  .card p{color:var(--ink-soft);font-size:15px}
+  .card .foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .price{font-family:var(--font-mono);font-size:13.5px;font-weight:500;color:var(--ink);background:var(--accent-soft);border:1px solid #F1DDCC;padding:5px 11px;border-radius:7px;white-space:nowrap}
+
+  /* featured */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line-2);border-radius:16px;overflow:hidden;background:#fff}
+  .feature-info{padding:40px;display:flex;flex-direction:column}
+  .feature-info .tag-eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+  .feature-info h3{font-family:var(--font-display);font-weight:400;font-size:34px;line-height:1.05;margin-bottom:14px}
+  .feature-info p{color:var(--ink-soft);font-size:15.5px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tag{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);background:var(--paper-2);border:1px solid var(--line);padding:5px 10px;border-radius:6px}
+  .feature-info .links{margin-top:auto;padding-top:26px;display:flex;gap:18px;flex-wrap:wrap}
+  .link-arr{font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:7px;color:var(--ink);border-bottom:2px solid var(--accent);padding-bottom:2px;transition:gap .15s ease}
+  .link-arr:hover{gap:11px}
+  .feature-visual{background:var(--paper-2);border-left:1px solid var(--line);padding:34px;display:grid;place-items:center}
+
+  /* how i work */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .step{padding:0 30px;border-right:1px solid var(--line)}
+  .step:first-child{padding-left:0}
+  .step:last-child{border-right:none;padding-right:0}
+  .step .n{font-family:var(--font-mono);font-size:13px;color:var(--accent);font-weight:500;margin-bottom:14px}
+  .step h4{font-size:19px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em}
+  .step p{color:var(--ink-soft);font-size:14.5px}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+  .about-grid .body p{font-size:17px;color:var(--ink-soft);margin-bottom:16px}
+  .about-grid .body p strong{color:var(--ink);font-weight:600}
+  .stack-title{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+  .stack{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* cta band */
+  .cta-band{background:var(--ink);color:var(--paper);border:none}
+  .cta-band .wrap{padding:74px 32px;text-align:center}
+  .cta-band h2{color:var(--paper)}
+  .cta-band p{color:#C9C2B5;font-size:17px;max-width:30em;margin:14px auto 30px}
+  .cta-band .eyebrow{color:#F0A77E}
+  .cta-band .eyebrow::before{background:#F0A77E}
+  .cta-band .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  footer{padding:40px 0;background:var(--paper)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  footer .mono{font-size:13px;color:var(--ink-faint)}
+  footer .flinks{display:flex;gap:20px}
+  footer .flinks a{font-size:14px;color:var(--ink-soft);transition:color .15s}
+  footer .flinks a:hover{color:var(--accent)}
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .feature{grid-template-columns:1fr}
+    .feature-visual{border-left:none;border-top:1px solid var(--line)}
+    .about-grid{grid-template-columns:1fr;gap:32px}
+  }
+  @media(max-width:680px){
+    .wrap{padding:0 22px}
+    .nav .nav-links{display:none}
+    .services{grid-template-columns:1fr}
+    .proof .wrap{grid-template-columns:1fr}
+    .stat{border-right:none;border-bottom:1px solid var(--line);padding:24px 0!important}
+    .stat:last-child{border-bottom:none}
+    .steps{grid-template-columns:1fr;gap:0}
+    .step{padding:24px 0;border-right:none;border-bottom:1px solid var(--line)}
+    .step:last-child{border-bottom:none}
+    .hero{padding:48px 0 40px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="monogram">JS</span>
+      <span>Jason W. Sullivan</span>
+    </a>
+    <nav class="nav">
+      <div class="nav-links" style="display:flex;gap:28px">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+      </div>
+      <a class="btn accent" href="mailto:sullys1981@gmail.com">Hire me <span class="arr">→</span></a>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">AI Automation Developer</span>
+      <h1>I build AI assistants &amp; automations that quietly save businesses <em>5&ndash;10 hours a week.</em></h1>
+      <p class="lead">Chatbots, workflow automation, and custom GPT/Claude tools &mdash;
+         delivered as working systems with documentation. Not science projects.</p>
+      <div class="hero-cta">
+        <a class="btn accent" href="mailto:sullys1981@gmail.com">Start a project <span class="arr">→</span></a>
+        <a class="btn ghost" href="#work">See it working</a>
+      </div>
+      <div class="hero-note"><span class="dot"></span> Available for new work &middot; replies within a day</div>
+    </div>
+
+    <!-- live talking-avatar demo: click-to-load so the homepage stays fast -->
+    <style>#avatarPoster{transition:transform .15s ease}#avatarPoster:hover{transform:translateY(-2px)}#avatarPoster:hover .av-play{transform:scale(1.06)}</style>
+    <div class="avatar-demo" id="avatarDemo">
+      <button type="button" id="avatarPoster" aria-label="Load the live AI assistant demo"
+        style="position:relative;display:block;width:100%;height:600px;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;
+               background:radial-gradient(120% 90% at 50% 18%, #1b3050 0%, #0e1726 60%, #0a111d 100%);
+               box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(40,30,15,.5)">
+        <span style="position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:#7fe0a3">
+          <span style="width:8px;height:8px;border-radius:50%;background:#27c768;box-shadow:0 0 10px #27c768"></span>LIVE DEMO
+        </span>
+        <span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;text-align:center;padding:24px">
+          <span class="av-play" style="width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px -12px rgba(0,0,0,.6);transition:transform .15s ease">
+            <span style="margin-left:5px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #12305a"></span>
+          </span>
+          <span style="font-family:var(--font-display);font-size:25px;color:#fff;line-height:1.15">Meet your AI assistant</span>
+          <span style="font-family:var(--font-mono);font-size:12.5px;color:#9fb2c8;max-width:24em;line-height:1.5">Talking &middot; answers only from approved content &middot; cites its sources</span>
+          <span style="font-size:12px;color:#6f829a">Tap to load the live demo</span>
+        </span>
+      </button>
+    </div>
+    <script>
+      (function(){
+        var btn = document.getElementById('avatarPoster');
+        if(!btn) return;
+        btn.addEventListener('click', function(){
+          var f = document.createElement('iframe');
+          f.src = 'demo/';
+          f.title = 'AI Assistant — live talking demo by Jason W. Sullivan';
+          f.setAttribute('allow', 'autoplay');
+          f.style.cssText = 'display:block;width:100%;height:600px;border:1px solid var(--line-2);border-radius:14px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(40,30,15,.5);background:#0e1726';
+          var wrap = document.getElementById('avatarDemo');
+          wrap.innerHTML = '';
+          wrap.appendChild(f);
+        });
+      })();
+    </script>
+  </div>
+</header>
+
+<!-- ============ PROOF ============ -->
+<div class="proof">
+  <div class="wrap">
+    <div class="stat">
+      <div class="num"><b>~10</b> min</div>
+      <div class="lbl">to retarget a chatbot to a new business&rsquo;s knowledge base.</div>
+    </div>
+    <div class="stat">
+      <div class="num"><b>80%</b></div>
+      <div class="lbl">of repetitive support questions handled without a human.</div>
+    </div>
+    <div class="stat">
+      <div class="num"><b>24/7</b></div>
+      <div class="lbl">answers for customers &mdash; with a clean handoff when it&rsquo;s unsure.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">What I build</span>
+        <h2 style="margin-top:18px">Clear scope.<br />Fixed prices. Fast.</h2>
+      </div>
+      <p>Every engagement ships as a working system with a short Loom walkthrough and docs &mdash; so your team can actually run it.</p>
+    </div>
+    <div class="services">
+      <div class="card">
+        <div class="idx">01 / chatbot</div>
+        <h3>AI Support Chatbot</h3>
+        <p>Trained on your FAQs &amp; docs, deployed to your website or WhatsApp. Cuts repetitive tickets and answers customers around the clock &mdash; only from your own content.</p>
+        <div class="foot"><span class="price">from $400 &middot; +$150/mo</span></div>
+      </div>
+      <div class="card">
+        <div class="idx">02 / automation</div>
+        <h3>Workflow Automation</h3>
+        <p>Connect your tools (CRM, email, Sheets, Slack) with AI in the loop &mdash; capture, summarize, and route leads automatically while you sleep.</p>
+        <div class="foot"><span class="price">from $300 / flow</span></div>
+      </div>
+      <div class="card">
+        <div class="idx">03 / custom</div>
+        <h3>Custom AI Tool or Script</h3>
+        <p>Bespoke builds: data scraping &amp; enrichment, auto-generated reports, internal GPT/Claude tools for your team. If it&rsquo;s repetitive, it can be automated.</p>
+        <div class="foot"><span class="price">$50&ndash;80/hr or fixed</span></div>
+      </div>
+      <div class="card">
+        <div class="idx">04 / advisory</div>
+        <h3>AI Integration &amp; Consulting</h3>
+        <p>Not sure where AI fits? I audit your workflow and ship the one automation with the biggest time/ROI payoff first &mdash; no jargon, no fluff.</p>
+        <div class="foot"><span class="price">free 20-min scoping call</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED WORK ============ -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Featured work</span>
+        <h2 style="margin-top:18px">A demo you can run yourself.</h2>
+      </div>
+      <p>No screenshots-as-proof. Clone the repo, add a key, and watch it answer from a real knowledge base.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-info">
+        <div class="tag-eyebrow">Retrieval-Augmented &middot; Open source</div>
+        <h3>AI Customer-Support Chatbot</h3>
+        <p>A retrieval-augmented assistant that answers <strong>only</strong> from a company&rsquo;s knowledge base and cites its sources &mdash; so it never invents policy. Retargetable to any business in about ten minutes.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Claude / OpenAI</span>
+          <span class="tag">Streamlit</span>
+        </div>
+        <div class="links">
+          <a class="link-arr" href="https://github.com/Sullys1981/ai-support-chatbot">Code &amp; live demo &rarr;</a>
+        </div>
+      </div>
+      <div class="feature-visual">
+        <div class="avatar-demo" id="avatarDemo2" style="width:100%;max-width:360px">
+          <button type="button" id="avatarPoster2" class="av-poster" aria-label="Load the live AI assistant demo"
+            style="position:relative;display:block;width:100%;height:480px;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;cursor:pointer;padding:0;
+                   background:radial-gradient(120% 90% at 50% 18%, #1b3050 0%, #0e1726 60%, #0a111d 100%);
+                   box-shadow:0 1px 0 var(--line),0 22px 44px -30px rgba(40,30,15,.55);transition:transform .15s ease">
+            <span style="position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:#7fe0a3">
+              <span style="width:8px;height:8px;border-radius:50%;background:#27c768;box-shadow:0 0 10px #27c768"></span>LIVE DEMO
+            </span>
+            <span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:22px">
+              <span class="av-play" style="width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.96);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px -12px rgba(0,0,0,.6);transition:transform .15s ease">
+                <span style="margin-left:5px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #12305a"></span>
+              </span>
+              <span style="font-family:var(--font-display);font-size:23px;color:#fff;line-height:1.15">Meet your AI assistant</span>
+              <span style="font-family:var(--font-mono);font-size:12px;color:#9fb2c8;max-width:22em;line-height:1.5">Talking &middot; answers only from approved content &middot; cites its sources</span>
+              <span style="font-size:12px;color:#6f829a">Tap to load the live demo</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <script>
+        (function(){
+          var b=document.getElementById('avatarPoster2'); if(!b) return;
+          b.addEventListener('click', function(){
+            var f=document.createElement('iframe');
+            f.src='demo/'; f.title='AI Assistant — live talking demo by Jason W. Sullivan';
+            f.setAttribute('allow','autoplay');
+            f.style.cssText='display:block;width:100%;height:480px;border:1px solid var(--line-2);border-radius:14px;box-shadow:0 1px 0 var(--line),0 22px 44px -30px rgba(40,30,15,.55);background:#0e1726';
+            var w=document.getElementById('avatarDemo2'); w.innerHTML=''; w.appendChild(f);
+          });
+        })();
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="block" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">How I work</span>
+        <h2 style="margin-top:18px">Three steps. No surprises.</h2>
+      </div>
+      <p>Most projects go from first call to shipped in a week or two.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">Step 01</div>
+        <h4>Scope</h4>
+        <p>A free 20-minute call to find the one repetitive task worth automating first. You get a fixed price and a clear deliverable &mdash; before any money changes hands.</p>
+      </div>
+      <div class="step">
+        <div class="n">Step 02</div>
+        <h4>Build</h4>
+        <p>I build it with error handling and your real data, sending short progress updates. You see a working version early, not a big reveal at the end.</p>
+      </div>
+      <div class="step">
+        <div class="n">Step 03</div>
+        <h4>Handoff</h4>
+        <p>You get the system, documentation, and a Loom showing how to run it. Optional monthly retainer keeps it maintained and improving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="block" id="about">
+  <div class="wrap about-grid">
+    <div class="body">
+      <span class="eyebrow">About</span>
+      <h2 style="margin:18px 0 24px">A developer who ships outcomes, not demos.</h2>
+      <p>I turn repetitive, manual work into reliable systems. I care about the things that actually matter to a business: <strong>hours saved, money not left on the table,</strong> and clear communication along the way.</p>
+      <p>No buzzwords, no months-long roadmaps. I find the highest-leverage automation, build it fast, document it, and hand you something your team can run without me.</p>
+    </div>
+    <div class="stack-block">
+      <div class="stack-title">Stack &amp; tools</div>
+      <div class="stack">
+        <span class="tag">Python</span>
+        <span class="tag">Anthropic / OpenAI APIs</span>
+        <span class="tag">RAG</span>
+        <span class="tag">Make</span>
+        <span class="tag">Zapier</span>
+        <span class="tag">n8n</span>
+        <span class="tag">Web scraping</span>
+        <span class="tag">Cron / workflows</span>
+        <span class="tag">APIs &amp; integrations</span>
+        <span class="tag">Streamlit</span>
+      </div>
+      <div class="stack-title" style="margin-top:28px">Good fit for</div>
+      <div class="stack">
+        <span class="tag">Agencies</span>
+        <span class="tag">E-commerce</span>
+        <span class="tag">Real estate</span>
+        <span class="tag">Clinics</span>
+        <span class="tag">SaaS teams</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="block cta-band">
+  <div class="wrap">
+    <span class="eyebrow">Let&rsquo;s talk</span>
+    <h2 style="margin-top:18px">Have a task that eats your week?</h2>
+    <p>Tell me the one thing your team does over and over. I&rsquo;ll tell you if AI can take it off your plate &mdash; free, in 20 minutes.</p>
+    <div class="row">
+      <a class="btn accent" href="mailto:sullys1981@gmail.com">Book a scoping call <span class="arr">→</span></a>
+      <a class="btn ghost" href="https://contra.com/jason_sullivan_g3ni25s8" style="border-color:#3A352D;color:var(--paper)">View profile</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="mono">Jason W. Sullivan &mdash; AI Automation Developer</div>
+    <div class="flinks">
+      <a href="mailto:sullys1981@gmail.com">Email</a>
+      <a href="https://github.com/Sullys1981">GitHub</a>
+      <a href="https://contra.com/jason_sullivan_g3ni25s8">Contra</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Live hero chat — real bot backed by a Cloudflare Worker (Workers AI).
+  (function(){
+    var WORKER_URL = "https://silent-mountain-76bd.sullys1981.workers.dev";
+    var body  = document.getElementById('chatBody');
+    var form  = document.getElementById('chatForm');
+    var input = document.getElementById('chatQ');
+    if(!body || !form) return;
+
+    function bubble(text, who, cite){
+      var d = document.createElement('div');
+      d.className = 'bubble ' + who;
+      d.textContent = text;
+      if(cite){
+        var s = document.createElement('span');
+        s.className = 'cite';
+        s.textContent = 'source: ' + cite;
+        d.appendChild(s);
+      }
+      body.appendChild(d);
+      body.scrollTop = body.scrollHeight;
+    }
+
+    bubble("Hi! I'm a live demo support bot — ask me about shipping, returns, sizing, or warranty.", 'bot');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var q = input.value.trim();
+      if(!q) return;
+      input.value = '';
+      bubble(q, 'user');
+      var typing = document.createElement('div');
+      typing.className = 'typing';
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      body.appendChild(typing);
+      body.scrollTop = body.scrollHeight;
+      fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: q })
+      })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        typing.remove();
+        bubble(data.answer || data.error || "Hmm, something went wrong.", 'bot', data.source);
+      })
+      .catch(function(){
+        typing.remove();
+        bubble("Sorry, I couldn't reach the assistant just now — please try again.", 'bot');
+      });
+    });
+  })();
+
+  // In-page nav: smooth scroll with sticky-header offset + active-tab highlighting.
+  (function(){
+    var HEADER = 80;
+    var links = Array.prototype.slice.call(document.querySelectorAll('a[href^="#"]'));
+    function targetFor(hash){
+      if(!hash || hash === '#') return null;
+      try { return document.querySelector(hash); } catch(e){ return null; }
+    }
+    links.forEach(function(a){
+      a.addEventListener('click', function(e){
+        var el = targetFor(a.getAttribute('href'));
+        if(!el) return;                       // let it behave natively if no match
+        e.preventDefault();
+        var y = el.getBoundingClientRect().top + window.pageYOffset - HEADER;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        history.replaceState(null, '', a.getAttribute('href'));
+      });
+    });
+
+    // Active-tab tracking as you scroll.
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+    var sections = navLinks
+      .map(function(a){ return targetFor(a.getAttribute('href')); })
+      .filter(Boolean);
+    function setActive(id){
+      navLinks.forEach(function(a){
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+    if('IntersectionObserver' in window && sections.length){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting) setActive(en.target.id);
+        });
+      }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+      sections.forEach(function(s){ io.observe(s); });
+    }
+  })();
 </script>
-</body></html>
-
-
+</body>
+</html>
